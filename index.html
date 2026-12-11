@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>FDE Quest — Zero to $1M Forward Deployed AI Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2358CC02'/%3E%3Cpath d='M20 22l12-8 12 8v20l-12 8-12-8V22z' fill='%23ffffff' opacity='0.2'/%3E%3Cpath d='M23 27l9 6 9-6M32 33v12' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            duo: {
+              green: '#58CC02',
+              greenDark: '#46A302',
+              blue: '#1CB0F6',
+              blueDark: '#1899D6',
+              purple: '#CE82FF',
+              purpleDark: '#A560E8',
+              gold: '#FFC800',
+              goldDark: '#E5A800',
+              red: '#FF4B4B',
+              redDark: '#EA2B2B',
+              orange: '#FF9600',
+              orangeDark: '#E07E00',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #0B1120;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display { font-family: 'Fredoka', 'Inter', sans-serif; }
+    .btn-3d {
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 1px !important;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(88, 204, 2, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(88, 204, 2, 0); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes floatUpFade {
+      0% { transform: translateY(0) scale(0.9); opacity: 1; }
+      100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulseGlow 2s infinite; }
+    .animate-shake { animation: shake 0.35s ease-in-out; }
+    .animate-pop { animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .xp-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: #FFC800;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      animation: floatUpFade 0.9s ease-out forwards;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#0B1120] text-slate-100 selection:bg-duo-green selection:text-slate-950">
+
+  <!-- AUTH / ONBOARDING MODAL -->
+  <div id="auth-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 hidden">
+    <div class="w-full max-w-md bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl animate-pop">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-20 h-20 rounded-2xl bg-duo-green/15 border-2 border-duo-green flex items-center justify-center mb-4 animate-float">
+          <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="14" width="44" height="38" rx="14" fill="#58CC02"/>
+            <rect x="15" y="20" width="34" height="22" rx="9" fill="#0F172A"/>
+            <circle cx="25" cy="31" r="4.5" fill="#1CB0F6"/>
+            <circle cx="39" cy="31" r="4.5" fill="#1CB0F6"/>
+            <circle cx="26.5" cy="29.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="40.5" cy="29.5" r="1.5" fill="#FFFFFF"/>
+            <path d="M27 38c3 2.5 7 2.5 10 0" stroke="#FFC800" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M32 6v8M24 10l3 4M40 10l-3 4" stroke="#58CC02" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-duo-gold/15 text-duo-gold text-xs font-bold tracking-wider uppercase mb-2">OpenAI $1M FDE Track</span>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-white">FDE Quest</h1>
+        <p class="text-slate-400 text-sm mt-1">From <code class="text-duo-green font-mono">print("Hello")</code> to Forward Deployed AI Master. Sign in with your email to save XP, streaks, and progress.</p>
+      </div>
+
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Email Address</label>
+          <input id="auth-email" type="email" required placeholder="you@future-fde.dev"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-800 border-2 border-slate-700 focus:border-duo-blue focus:outline-none text-white placeholder-slate-500 font-medium" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Coder Handle (Optional)</label>
+          <input id="auth-name" type="text" placeholder="e.g. Alex"
+            class="w-full px-4 py-3 rounded-2xl bg-slate-800 border-2 border-slate-700 focus:border-duo-blue focus:outline-none text-white placeholder-slate-500 font-medium" />
+        </div>
+        <button type="submit"
+          class="btn-3d w-full py-3.5 px-6 rounded-2xl bg-duo-green hover:brightness-105 border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-lg tracking-wide">
+          START MY FDE JOURNEY
+        </button>
+      </form>
+      <p class="text-center text-xs text-slate-500 mt-4">Progress is saved locally per email in your browser.</p>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-duo-green flex items-center justify-center border-b-4 border-duo-greenDark shadow-md">
+          <i data-lucide="terminal" class="w-5 h-5 text-slate-950 stroke-[2.75]"></i>
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-display font-bold text-lg leading-none text-white">FDE Quest</div>
+          <div id="header-rank" class="text-[11px] font-bold text-duo-blue uppercase tracking-wider mt-0.5">Code Novice</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 bg-slate-800/80 p-1 rounded-2xl border border-slate-700/70">
+        <button data-tab="learn" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="map" class="w-4 h-4"></i>
+          <span>Path</span>
+        </button>
+        <button data-tab="practice" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Review</span>
+        </button>
+        <button data-tab="league" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">League</span>
+        </button>
+        <button data-tab="profile" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Profile</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700" title="Daily Streak">
+          <span class="text-duo-orange text-sm">🔥</span>
+          <span id="stat-streak" class="font-display font-bold text-sm text-duo-orange">1</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700" title="Total XP">
+          <span class="text-duo-gold text-sm">⚡</span>
+          <span id="stat-xp" class="font-display font-bold text-sm text-duo-gold">0</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800 border border-slate-700" title="Hearts">
+          <span class="text-duo-red text-sm">❤️</span>
+          <span id="stat-hearts" class="font-display font-bold text-sm text-duo-red">5</span>
+        </div>
+        <button id="toggle-sfx" title="Toggle Sound Effects"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-duo-green transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button id="toggle-music" title="Toggle Focus Synth Music"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 transition">
+          <i data-lucide="music" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT / CENTER CONTENT -->
+    <section class="lg:col-span-8 space-y-6">
+
+      <!-- VIEW: LEARNING PATH -->
+      <div id="view-learn" class="space-y-6">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border-2 border-slate-800 p-5 sm:p-6 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-duo-green/15 border border-duo-green/30 text-duo-green text-xs font-bold">
+                <span>LEVEL <span id="banner-level">1</span></span>
+                <span>•</span>
+                <span id="banner-title">Code Novice</span>
+              </div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-white">Road to OpenAI $1M FDE</h2>
+              <p class="text-slate-400 text-sm">Master one bite-sized skill at a time. Zero prior coding required.</p>
+            </div>
+            <button id="btn-continue-next"
+              class="btn-3d shrink-0 px-5 py-3 rounded-2xl bg-duo-green hover:brightness-105 border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 animate-pulse-glow">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>NEXT LESSON</span>
+            </button>
+          </div>
+          <div class="mt-5">
+            <div class="flex justify-between text-xs font-bold text-slate-400 mb-1.5">
+              <span id="xp-progress-label">0 / 120 XP to Level 2</span>
+              <span id="overall-pct">0% Mastery</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+              <div id="xp-progress-bar" class="h-full bg-gradient-to-r from-duo-green to-duo-blue rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="skill-tree-container" class="space-y-8"></div>
+      </div>
+
+      <!-- VIEW: SPACED REPETITION / REVIEW -->
+      <div id="view-practice" class="hidden space-y-6">
+        <div class="rounded-3xl bg-slate-900 border-2 border-slate-800 p-6 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-duo-blue/15 border-2 border-duo-blue flex items-center justify-center">
+            <i data-lucide="brain" class="w-8 h-8 text-duo-blue"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white">Dopamine Blitz Review</h2>
+          <p class="text-slate-400 max-w-md mx-auto text-sm">
+            Lock concepts into long-term memory with rapid-fire spaced repetition. Earn <strong class="text-duo-gold">+30 Bonus XP</strong> and restore <strong class="text-duo-red">❤️ Hearts</strong>!
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button id="btn-start-blitz"
+              class="btn-3d px-6 py-3.5 rounded-2xl bg-duo-blue hover:brightness-105 border-b-4 border-duo-blueDark text-slate-950 font-display font-bold text-base flex items-center gap-2">
+              <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+              <span>START 5-QUESTION BLITZ</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-slate-900 border-2 border-slate-800 p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="terminal-square" class="w-5 h-5 text-duo-green"></i>
+                <span>Instant Code Sandbox</span>
+              </h3>
+              <p class="text-xs text-slate-400">Experiment freely with variables, loops, functions, and <code class="text-duo-green">print()</code>.</p>
+            </div>
+            <button id="btn-run-sandbox"
+              class="btn-3d px-4 py-2 rounded-xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-sm flex items-center gap-1.5">
+              <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+              <span>Run</span>
+            </button>
+          </div>
+          <textarea id="sandbox-editor" rows="6" spellcheck="false"
+            class="w-full p-4 rounded-2xl bg-slate-950 border-2 border-slate-800 focus:border-duo-blue focus:outline-none font-mono text-sm text-emerald-300 leading-relaxed">let role = "Forward Deployed AI Engineer";
+let targetComp = 1000000;
+print("Target:", role);
+print("Comp Goal: $" + targetComp);
+for (let i = 1; i <= 3; i++) {
+  print("Shipping prototype #" + i);
+}</textarea>
+          <div class="rounded-2xl bg-black/70 border border-slate-800 p-4 font-mono text-xs text-slate-300 min-h-[72px]">
+            <div class="text-slate-500 uppercase tracking-wider text-[10px] mb-1">Terminal Output</div>
+            <pre id="sandbox-output" class="whitespace-pre-wrap text-duo-green">Click "Run" to execute your code...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: LEADERBOARD / LEAGUE -->
+      <div id="view-league" class="hidden space-y-6">
+        <div class="rounded-3xl bg-slate-900 border-2 border-slate-800 p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-duo-gold">Diamond FDE Division</span>
+              <h2 class="font-display text-2xl font-bold text-white mt-0.5">OpenAI Candidate League</h2>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-duo-gold/15 border-2 border-duo-gold flex items-center justify-center">
+              <i data-lucide="trophy" class="w-6 h-6 text-duo-gold"></i>
+            </div>
+          </div>
+          <div id="leaderboard-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- VIEW: PROFILE & ACCOUNT -->
+      <div id="view-profile" class="hidden space-y-6">
+        <div class="rounded-3xl bg-slate-900 border-2 border-slate-800 p-6 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+            <div class="flex items-center gap-4">
+              <div id="profile-avatar" class="w-16 h-16 rounded-2xl bg-duo-purple/20 border-2 border-duo-purple flex items-center justify-center font-display text-2xl font-bold text-duo-purple">A</div>
+              <div>
+                <h2 id="profile-name" class="font-display text-2xl font-bold text-white">Coder</h2>
+                <p id="profile-email" class="text-sm text-slate-400">coder@example.com</p>
+                <span id="profile-rank-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-duo-blue/15 text-duo-blue text-xs font-bold">Code Novice</span>
+              </div>
+            </div>
+            <button id="btn-switch-account"
+              class="btn-3d px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border-b-4 border-slate-950 text-slate-200 font-bold text-xs uppercase tracking-wider">
+              Switch Email / Sign Out
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+              <div class="text-xs text-slate-400 font-bold uppercase">Total XP</div>
+              <div id="prof-xp" class="font-display text-2xl font-bold text-duo-gold mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+              <div class="text-xs text-slate-400 font-bold uppercase">Lessons Done</div>
+              <div id="prof-lessons" class="font-display text-2xl font-bold text-duo-green mt-1">0 / 22</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+              <div class="text-xs text-slate-400 font-bold uppercase">Best Combo</div>
+              <div id="prof-combo" class="font-display text-2xl font-bold text-duo-purple mt-1">0x</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700/80">
+              <div class="text-xs text-slate-400 font-bold uppercase">Est. FDE Readiness</div>
+              <div id="prof-readiness" class="font-display text-2xl font-bold text-duo-blue mt-1">0%</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-display text-lg font-bold text-white mb-3">Unlocked Achievements</h3>
+            <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDEBAR: DAILY QUESTS & FDE TELEMETRY -->
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="rounded-3xl bg-slate-900 border-2 border-slate-800 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+            <i data-lucide="target" class="w-5 h-5 text-duo-gold"></i>
+            <span>Daily Quests</span>
+          </h3>
+          <span class="text-xs font-bold text-duo-gold bg-duo-gold/10 px-2.5 py-1 rounded-full">12h/Day Grind</span>
+        </div>
+        <div id="quests-list" class="space-y-3"></div>
+      </div>
+
+      <div class="rounded-3xl bg-slate-900 border-2 border-slate-800 p-5 space-y-4">
+        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="cpu" class="w-5 h-5 text-duo-purple"></i>
+          <span>FDE Stack Mastery</span>
+        </h3>
+        <div id="stack-mastery-list" class="space-y-3 text-xs"></div>
+      </div>
+
+      <div class="rounded-3xl bg-gradient-to-br from-rose-950/50 to-slate-900 border-2 border-rose-900/50 p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 font-display font-bold text-white">
+            <span class="text-xl">❤️</span>
+            <span>Hearts: <span id="sidebar-hearts">5</span> / 5</span>
+          </div>
+          <button id="btn-refill-hearts"
+            class="btn-3d px-3 py-1.5 rounded-xl bg-duo-red border-b-4 border-duo-redDark text-white text-xs font-bold">
+            Free Refill
+          </button>
+        </div>
+        <p class="text-xs text-slate-400">Mistakes cost 1 heart. Complete a Blitz Review or click Free Refill anytime to keep grinding!</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- INTERACTIVE LESSON OVERLAY MODAL -->
+  <div id="lesson-modal" class="fixed inset-0 z-40 bg-[#0B1120] flex flex-col hidden">
+    <div class="max-w-4xl w-full mx-auto px-4 pt-5 pb-3 flex items-center gap-4">
+      <button id="btn-exit-lesson" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Exit Lesson">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+      <div class="flex-1 h-4 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+        <div id="lesson-progress-bar" class="h-full bg-duo-green rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+      <div id="lesson-combo-badge" class="hidden px-3 py-1 rounded-full bg-duo-orange/20 border border-duo-orange text-duo-orange font-display font-bold text-xs">
+        🔥 2x COMBO
+      </div>
+      <div class="flex items-center gap-1.5 font-display font-bold text-duo-red">
+        <span>❤️</span>
+        <span id="lesson-hearts">5</span>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 py-4 flex items-center justify-center">
+      <div id="lesson-stage" class="w-full max-w-2xl space-y-6 animate-pop"></div>
+    </div>
+
+    <div id="lesson-footer" class="border-t-2 border-slate-800 bg-slate-900/95 px-4 py-4">
+      <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div id="lesson-feedback-msg" class="flex items-center gap-3 text-sm font-semibold w-full sm:w-auto"></div>
+        <button id="btn-lesson-action"
+          class="btn-3d w-full sm:w-auto min-w-[180px] px-8 py-3.5 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-base tracking-wide">
+          CHECK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON COMPLETE CELEBRATION MODAL -->
+  <div id="complete-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 hidden">
+    <div class="w-full max-w-md bg-slate-900 border-2 border-duo-gold rounded-3xl p-8 text-center space-y-6 animate-pop shadow-2xl">
+      <div class="w-24 h-24 mx-auto rounded-3xl bg-duo-gold/15 border-2 border-duo-gold flex items-center justify-center animate-float">
+        <i data-lucide="award" class="w-12 h-12 text-duo-gold"></i>
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-duo-gold">Lesson Crushed!</span>
+        <h2 id="complete-title" class="font-display text-3xl font-bold text-white mt-1">Mission Complete</h2>
+        <p id="complete-subtitle" class="text-slate-400 text-sm mt-1">You're one step closer to OpenAI FDE.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="p-3 rounded-2xl bg-slate-800 border border-slate-700">
+          <div class="text-[10px] font-bold uppercase text-slate-400">XP Earned</div>
+          <div id="complete-xp" class="font-display text-xl font-bold text-duo-gold">+50</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-800 border border-slate-700">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Accuracy</div>
+          <div id="complete-acc" class="font-display text-xl font-bold text-duo-green">100%</div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-800 border border-slate-700">
+          <div class="text-[10px] font-bold uppercase text-slate-400">Max Combo</div>
+          <div id="complete-combo" class="font-display text-xl font-bold text-duo-purple">3x</div>
+        </div>
+      </div>
+      <button id="btn-complete-continue"
+        class="btn-3d w-full py-3.5 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-lg">
+        CONTINUE
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-800 border-2 border-slate-700 text-white font-semibold text-sm shadow-2xl hidden"></div>
+
+  <script>
+    const AudioEngine = {
+      ctx: null,
+      sfxEnabled: true,
+      musicEnabled: false,
+      musicTimer: null,
+      step: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      tone(freq, duration, type = 'triangle', vol = 0.22, delay = 0) {
+        if (!this.sfxEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      },
+
+      playClick() {
+        this.tone(520, 0.06, 'sine', 0.14);
+      },
+
+      playRunCode() {
+        this.tone(440, 0.07, 'square', 0.10, 0);
+        this.tone(660, 0.09, 'square', 0.10, 0.06);
+      },
+
+      playCorrect(combo = 1) {
+        const boost = Math.min(combo - 1, 5) * 45;
+        this.tone(523.25 + boost, 0.12, 'triangle', 0.25, 0);
+        this.tone(659.25 + boost, 0.20, 'triangle', 0.28, 0.09);
+      },
+
+      playWrong() {
+        this.tone(220, 0.16, 'sawtooth', 0.18, 0);
+        this.tone(175, 0.24, 'sawtooth', 0.18, 0.12);
+      },
+
+      playComplete() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => this.tone(n, 0.22, 'triangle', 0.26, i * 0.09));
+      },
+
+      startMusic() {
+        this.init();
+        if (this.musicTimer) clearInterval(this.musicTimer);
+        const scale = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23];
+        this.musicTimer = setInterval(() => {
+          if (!this.musicEnabled || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(scale[this.step % scale.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+          this.step++;
+        }, 260);
+      },
+
+      stopMusic() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      }
+    };
+
+    const UNITS = [
+      {
+        id: 'u1',
+        title: 'Unit 1: Absolute Zero — First Lines of Code',
+        subtitle: 'Start from scratch: print(), variables, data types & logic.',
+        color: 'duo-green',
+        stackKey: 'Foundations',
+        lessons: [
+          {
+            id: 'l1',
+            title: 'Hello, World!',
+            xp: 40,
+            icon: 'sparkles',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Your Very First Line of Code',
+                body: 'Every legendary engineer started with one command: displaying text on screen. In our beginner-friendly syntax, <code class="text-duo-green font-mono">print("...")</code> tells the computer to output whatever is inside the quotes.',
+                code: 'print("Hello, World!")'
+              },
+              {
+                type: 'code',
+                title: 'Run Your First Program',
+                prompt: 'Make the computer print <code class="text-duo-gold font-mono">Hello, World!</code>',
+                starter: 'print("")',
+                expectedOutput: 'Hello, World!',
+                hint: 'Put Hello, World! inside the quotes: print("Hello, World!")'
+              },
+              {
+                type: 'mcq',
+                title: 'Quick Check',
+                prompt: 'Why do we put quotes around <code>"Hello, World!"</code>?',
+                options: [
+                  'So the computer knows it is literal text (a String), not a command',
+                  'Because computers only read uppercase letters',
+                  'Quotes make the code run 10x faster',
+                  'It is optional and does nothing'
+                ],
+                answer: 0,
+                explain: 'Quotes tell the computer: "Treat this exact text as data (a String)!"'
+              }
+            ]
+          },
+          {
+            id: 'l2',
+            title: 'Variables & Memory',
+            xp: 45,
+            icon: 'box',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Variables Are Labeled Boxes',
+                body: 'A <strong>variable</strong> stores data in memory under a name so you can reuse it. Think of it like a labeled box: <code class="text-duo-blue font-mono">let name = "Alex";</code>',
+                code: 'let goal = "OpenAI FDE";\nprint(goal);'
+              },
+              {
+                type: 'blocks',
+                title: 'Build a Variable',
+                prompt: 'Assemble the tiles to store <code>100</code> in a variable named <code>xp</code>:',
+                tiles: ['let', 'xp', '=', '100;', 'print', '"100"'],
+                answer: ['let', 'xp', '=', '100;'],
+                explain: 'We declare a variable with let, name it xp, use = to assign, and set it to 100.'
+              },
+              {
+                type: 'code',
+                title: 'Print a Variable',
+                prompt: 'Create a variable <code>hero</code> set to <code>"FDE"</code> and print it.',
+                starter: 'let hero = "FDE";\n// print hero below\n',
+                expectedOutput: 'FDE',
+                hint: 'Add print(hero); on the third line (no quotes around hero!).'
+              }
+            ]
+          },
+          {
+            id: 'l3',
+            title: 'Data Types',
+            xp: 45,
+            icon: 'layers',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Strings, Numbers & Booleans',
+                body: 'Data comes in types: <strong>Strings</strong> (text in quotes like <code>"AI"</code>), <strong>Numbers</strong> (like <code>42</code>), and <strong>Booleans</strong> (<code>true</code> or <code>false</code>).',
+                code: 'let company = "OpenAI"; // String\nlet salary = 1000000;   // Number\nlet hired = true;       // Boolean'
+              },
+              {
+                type: 'mcq',
+                title: 'Spot the Boolean',
+                prompt: 'Which value is a <strong>Boolean</strong>?',
+                options: ['"true"', '1000000', 'false', '"OpenAI"'],
+                answer: 2,
+                explain: 'Booleans are strictly true or false without quotes!'
+              },
+              {
+                type: 'code',
+                title: 'Math with Numbers',
+                prompt: 'Calculate <code>250 + 750</code> using variables or directly inside <code>print()</code>.',
+                starter: 'let a = 250;\nlet b = 750;\nprint(a + b);',
+                expectedOutput: '1000',
+                hint: 'Just run the starter code or print(a + b); to see 1000!'
+              }
+            ]
+          },
+          {
+            id: 'l4',
+            title: 'Conditionals (If/Else)',
+            xp: 50,
+            icon: 'git-branch',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Teaching Code to Decide',
+                body: 'Programs make decisions using <code>if</code> and <code>else</code>. If a condition is <code>true</code>, that block runs; otherwise the <code>else</code> block runs.',
+                code: 'let xp = 120;\nif (xp >= 100) {\n  print("Level Up!");\n} else {\n  print("Keep grinding!");\n}'
+              },
+              {
+                type: 'mcq',
+                title: 'Trace the Logic',
+                prompt: 'If <code>let bugs = 0;</code>, what does <code>if (bugs === 0) { print("Ship it!"); }</code> output?',
+                options: ['Nothing', 'Ship it!', '0', 'Error'],
+                answer: 1,
+                explain: 'bugs === 0 is true, so "Ship it!" is printed.'
+              },
+              {
+                type: 'code',
+                title: 'Write a Decision',
+                prompt: 'Make sure the code prints <code>Ready!</code> when <code>ready</code> is <code>true</code>.',
+                starter: 'let ready = true;\nif (ready) {\n  print("Ready!");\n}',
+                expectedOutput: 'Ready!',
+                hint: 'Run the code to verify the conditional branch triggers.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u2',
+        title: 'Unit 2: Logic & Data Structures',
+        subtitle: 'Loops, functions, lists, dictionaries & debugging like Boot.dev.',
+        color: 'duo-blue',
+        stackKey: 'Foundations',
+        lessons: [
+          {
+            id: 'l5',
+            title: 'Loops (For & While)',
+            xp: 55,
+            icon: 'repeat',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Automate Repetition',
+                body: 'Instead of writing <code>print()</code> 100 times, a <code>for</code> loop repeats an action automatically.',
+                code: 'for (let i = 1; i <= 3; i++) {\n  print("Step " + i);\n}'
+              },
+              {
+                type: 'code',
+                title: 'Loop 1 to 3',
+                prompt: 'Run a loop that prints <code>1</code>, <code>2</code>, and <code>3</code> on separate lines.',
+                starter: 'for (let i = 1; i <= 3; i++) {\n  print(i);\n}',
+                expectedOutput: '1\n2\n3',
+                hint: 'Keep i starting at 1, <= 3, and print(i).'
+              },
+              {
+                type: 'mcq',
+                title: 'Infinite Loop Danger',
+                prompt: 'What happens if a <code>while (true)</code> loop never changes its condition or breaks?',
+                options: [
+                  'It runs once and stops',
+                  'It loops forever and freezes the process',
+                  'It automatically skips to the next file',
+                  'It doubles your CPU cores'
+                ],
+                answer: 1,
+                explain: 'Always ensure loops have a clear exit condition!'
+              }
+            ]
+          },
+          {
+            id: 'l6',
+            title: 'Functions',
+            xp: 60,
+            icon: 'cpu',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Reusable Superpowers',
+                body: 'A <strong>function</strong> packages logic you can call anytime with inputs (parameters) and an output (<code>return</code>).',
+                code: 'function double(n) {\n  return n * 2;\n}\nprint(double(21)); // 42'
+              },
+              {
+                type: 'blocks',
+                title: 'Define a Function',
+                prompt: 'Assemble a function <code>greet</code> that returns <code>"Hi"</code>:',
+                tiles: ['function', 'greet()', '{', 'return "Hi";', '}', 'let'],
+                answer: ['function', 'greet()', '{', 'return "Hi";', '}'],
+                explain: 'Functions use the function keyword, a name with (), and curly braces { }.'
+              },
+              {
+                type: 'code',
+                title: 'Call Your Function',
+                prompt: 'Write or run a function <code>square(x)</code> and print <code>square(5)</code> to output <code>25</code>.',
+                starter: 'function square(x) {\n  return x * x;\n}\nprint(square(5));',
+                expectedOutput: '25',
+                hint: 'square(5) returns 5 * 5 = 25.'
+              }
+            ]
+          },
+          {
+            id: 'l7',
+            title: 'Arrays & JSON Objects',
+            xp: 60,
+            icon: 'braces',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Structured Data',
+                body: '<strong>Arrays</strong> hold ordered lists (<code>["a", "b"]</code>). <strong>Objects / Dictionaries</strong> hold key-value pairs (<code>{ role: "FDE" }</code>)—the exact foundation of JSON and AI APIs!',
+                code: 'let user = { name: "Sam", role: "FDE" };\nprint(user.role);'
+              },
+              {
+                type: 'mcq',
+                title: 'Zero-Indexed Arrays',
+                prompt: 'Given <code>let tools = ["Git", "MCP", "Linear"];</code>, what is <code>tools[0]</code>?',
+                options: ['"MCP"', '"Git"', '"Linear"', 'undefined'],
+                answer: 1,
+                explain: 'Arrays start counting at index 0, so tools[0] is "Git"!'
+              },
+              {
+                type: 'code',
+                title: 'Read an Object Property',
+                prompt: 'Print the <code>model</code> property from the <code>config</code> object (should output <code>gpt-5</code>).',
+                starter: 'let config = { model: "gpt-5", temp: 0.2 };\nprint(config.model);',
+                expectedOutput: 'gpt-5',
+                hint: 'Use dot notation: config.model.'
+              }
+            ]
+          },
+          {
+            id: 'l8',
+            title: 'Debugging 101',
+            xp: 65,
+            icon: 'bug',
+            steps: [
+              {
+                type: 'concept',
+                title: 'FDEs Love Broken Code',
+                body: 'Forward Deployed Engineers spend half their lives diagnosing why something broke in production. Never panic at an error—read the line number and message.',
+                code: '// Buggy: missing closing quote\n// print("Hello);\n// Fixed:\nprint("Hello");'
+              },
+              {
+                type: 'code',
+                title: 'Fix the Bug!',
+                prompt: 'The code below is supposed to print <code>Fixed!</code> but has a typo. Fix it and run!',
+                starter: 'let status = "Fixed!";\nprint(statuz);',
+                expectedOutput: 'Fixed!',
+                hint: 'Change statuz to status inside print().'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u3',
+        title: 'Unit 3: Full-Stack, GitHub Pro & Linear',
+        subtitle: 'APIs, Git workflows, Linear issue triage & SQL databases.',
+        color: 'duo-purple',
+        stackKey: 'Full-Stack & Git',
+        lessons: [
+          {
+            id: 'l9',
+            title: 'HTTP & REST APIs',
+            xp: 70,
+            icon: 'globe',
+            steps: [
+              {
+                type: 'concept',
+                title: 'How Apps Talk to Each Other',
+                body: 'APIs let your app send requests over HTTP. <code>GET</code> fetches data, <code>POST</code> creates/sends data. Status <code>200</code> = OK, <code>404</code> = Not Found, <code>500</code> = Server Error.',
+                code: 'POST /v1/responses\nAuthorization: Bearer sk-...\n{ "model": "gpt-4.1", "input": "Hi" }'
+              },
+              {
+                type: 'mcq',
+                title: 'Status Code Triage',
+                prompt: 'A customer says your AI endpoint returned HTTP <code>429</code>. What happened?',
+                options: [
+                  'The request succeeded',
+                  'Rate limit exceeded — too many requests',
+                  'The database was deleted',
+                  'Invalid HTML syntax'
+                ],
+                answer: 1,
+                explain: '429 Too Many Requests means rate limiting kicked in. FDEs handle this with exponential backoff!'
+              },
+              {
+                type: 'blocks',
+                title: 'Construct an API Header',
+                prompt: 'Order the tiles for a valid Bearer token header:',
+                tiles: ['Authorization:', 'Bearer', 'sk-live-99x', 'GET'],
+                answer: ['Authorization:', 'Bearer', 'sk-live-99x'],
+                explain: 'Standard API auth uses Authorization: Bearer <token>.'
+              }
+            ]
+          },
+          {
+            id: 'l10',
+            title: 'Git & GitHub Pro',
+            xp: 75,
+            icon: 'git-merge',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Branch, Commit, Pull Request',
+                body: 'Never push untested experiments straight to <code>main</code>. Create a feature branch, commit atomic changes, and open a clean Pull Request (PR).',
+                code: 'git checkout -b feat/mcp-connector\ngit add .\ngit commit -m "Add MCP tool schema"\ngit push origin feat/mcp-connector'
+              },
+              {
+                type: 'blocks',
+                title: 'Stage & Commit',
+                prompt: 'Arrange the Git command to commit with a message:',
+                tiles: ['git', 'commit', '-m', '"Fix auth bug"', 'push'],
+                answer: ['git', 'commit', '-m', '"Fix auth bug"'],
+                explain: 'git commit -m "message" records your staged snapshot.'
+              },
+              {
+                type: 'mcq',
+                title: 'Merge Conflict Protocol',
+                prompt: 'Your PR has a merge conflict with <code>main</code>. What is the cleanest Pro workflow?',
+                options: [
+                  'Delete the repository and start over',
+                  'Pull/rebase latest main into your branch, resolve conflict markers, test, and push',
+                  'Force-push over main without telling anyone',
+                  'Ignore it and deploy anyway'
+                ],
+                answer: 1,
+                explain: 'Rebasing or merging main locally and re-running tests keeps history clean and safe.'
+              }
+            ]
+          },
+          {
+            id: 'l11',
+            title: 'Linear Pro & Velocity',
+            xp: 70,
+            icon: 'check-square',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Shipping Like an Elite Team',
+                body: 'Top AI labs run on <strong>Linear</strong>. Great FDEs turn vague customer Slack messages into crisp Linear issues with: <em>Repro Steps, Expected vs Actual, Impact, and Priority</em>.',
+                code: '[FDE-402] P1: Enterprise SSO timeout on >50MB PDF\nOwner: @you | Cycle: Sprint 14'
+              },
+              {
+                type: 'mcq',
+                title: 'Triage Priority',
+                prompt: 'A Fortune 500 pilot customer cannot log in before their 2 PM exec demo. What Linear priority?',
+                options: ['Low (P4)', 'Urgent (P1) — Drop everything & unblock', 'Backlog', 'Icebox'],
+                answer: 1,
+                explain: 'FDEs protect customer trust ruthlessly—live demo blockers are P1 Urgent.'
+              }
+            ]
+          },
+          {
+            id: 'l12',
+            title: 'Databases & SQL',
+            xp: 75,
+            icon: 'database',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Querying Real Data',
+                body: 'SQL lets you ask questions of relational databases using <code>SELECT</code>, <code>FROM</code>, and <code>WHERE</code>.',
+                code: 'SELECT name, role FROM engineers\nWHERE company = "OpenAI";'
+              },
+              {
+                type: 'blocks',
+                title: 'Write a SQL Query',
+                prompt: 'Select all columns from the <code>deployments</code> table:',
+                tiles: ['SELECT', '*', 'FROM', 'deployments;', 'WHERE'],
+                answer: ['SELECT', '*', 'FROM', 'deployments;'],
+                explain: 'SELECT * FROM table; retrieves every column in that table.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u4',
+        title: 'Unit 4: AI & Machine Learning Engineering',
+        subtitle: 'Tokens, LLMs, Evals, RAG & autonomous Tool-Calling Agents.',
+        color: 'duo-gold',
+        stackKey: 'AI & ML Eng',
+        lessons: [
+          {
+            id: 'l13',
+            title: 'How LLMs Work',
+            xp: 80,
+            icon: 'sparkles',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Tokens, Context & Temperature',
+                body: 'LLMs predict the next <strong>token</strong> (roughly 3–4 characters). <strong>Temperature</strong> controls randomness: <code>0.0</code> = deterministic/factual, <code>0.8+</code> = creative.',
+                code: '{ "model": "gpt-4.1", "temperature": 0.0, "max_tokens": 500 }'
+              },
+              {
+                type: 'mcq',
+                title: 'Pick the Right Temperature',
+                prompt: 'You are extracting structured invoice totals for a banking customer. Which temperature should you use?',
+                options: ['1.5', '0.9', '0.0 (Deterministic)', '2.0'],
+                answer: 2,
+                explain: 'For extraction, code, and structured JSON, temperature 0.0 minimizes hallucinations.'
+              }
+            ]
+          },
+          {
+            id: 'l14',
+            title: 'Prompt & Eval Engineering',
+            xp: 85,
+            icon: 'sliders',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Evals Are Your Moat',
+                body: 'Amateurs tweak prompts by vibes. OpenAI FDEs build automated <strong>Evals</strong> (golden test datasets + grading rubrics) so every prompt or model change is measured.',
+                code: 'eval_score = passed_cases / total_cases // Target >= 95%'
+              },
+              {
+                type: 'mcq',
+                title: 'Why Evals Matter',
+                prompt: 'You changed a system prompt to fix Edge Case A. How do you know you didn’t break Cases B–Z?',
+                options: [
+                  'Ask one coworker if it looks good',
+                  'Run your automated Eval suite across all test cases',
+                  'Hope users don’t notice',
+                  'Increase temperature'
+                ],
+                answer: 1,
+                explain: 'Automated eval suites prevent silent regressions in production AI.'
+              }
+            ]
+          },
+          {
+            id: 'l15',
+            title: 'RAG & Vector Search',
+            xp: 85,
+            icon: 'search',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Grounding AI in Private Data',
+                body: '<strong>Retrieval-Augmented Generation (RAG)</strong> converts documents into vector embeddings, finds the top-K most relevant chunks via cosine similarity, and injects them into the prompt.',
+                code: 'query -> embed() -> vectorDB.search(topK=5) -> LLM(context + query)'
+              },
+              {
+                type: 'mcq',
+                title: 'Debugging Bad RAG',
+                prompt: 'Your RAG bot says "I don’t know" even though the answer IS in the PDF. What do you check first?',
+                options: [
+                  'Change the button color',
+                  'Inspect the retrieved chunks — chunk size or search ranking may have missed the paragraph',
+                  'Delete the vector database',
+                  'Switch from HTTPS to HTTP'
+                ],
+                answer: 1,
+                explain: '90% of RAG failures are retrieval/chunking failures, not LLM failures!'
+              }
+            ]
+          },
+          {
+            id: 'l16',
+            title: 'AI Agents & Tool Calling',
+            xp: 90,
+            icon: 'bot',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Giving LLMs Hands',
+                body: 'Modern AI agents don’t just chat—they emit structured <strong>tool calls</strong> (JSON arguments) to query databases, call APIs, and execute workflows in a loop.',
+                code: 'LLM -> { tool: "query_sql", args: { id: 42 } } -> Result -> Final Answer'
+              },
+              {
+                type: 'mcq',
+                title: 'Agent Safety',
+                prompt: 'An agent has a <code>delete_database</code> tool. What is the gold-standard FDE safeguard?',
+                options: [
+                  'Let the LLM run it automatically',
+                  'Require explicit human-in-the-loop confirmation for destructive actions',
+                  'Hide the error message',
+                  'Run it twice to be sure'
+                ],
+                answer: 1,
+                explain: 'Human-in-the-loop (HITL) approval gates are mandatory for irreversible actions.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u5',
+        title: 'Unit 5: Forward Deployed AI Stack',
+        subtitle: 'MCP (Model Context Protocol), Roar AI telemetry & enterprise integrations.',
+        color: 'duo-orange',
+        stackKey: 'FDE & MCP',
+        lessons: [
+          {
+            id: 'l17',
+            title: 'Model Context Protocol (MCP)',
+            xp: 95,
+            icon: 'plug',
+            steps: [
+              {
+                type: 'concept',
+                title: 'The USB-C of AI Integrations',
+                body: '<strong>MCP</strong> standardizes how AI clients (hosts) connect to external tools, data resources, and prompts via lightweight MCP servers.',
+                code: 'MCP Host (Agent) <--> MCP Client <--> MCP Server (GitHub / Linear / DB)'
+              },
+              {
+                type: 'mcq',
+                title: 'MCP Core Primitives',
+                prompt: 'Which three primitives does an MCP Server expose to AI models?',
+                options: [
+                  'HTML, CSS, and SQL',
+                  'Tools (actions), Resources (data), and Prompts (templates)',
+                  'Routers, Switches, and Cables',
+                  'Likes, Shares, and Comments'
+                ],
+                answer: 1,
+                explain: 'MCP servers expose Tools, Resources, and Prompts over a unified protocol!'
+              }
+            ]
+          },
+          {
+            id: 'l18',
+            title: 'Roar AI & Production Telemetry',
+            xp: 95,
+            icon: 'activity',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Observability for AI Systems',
+                body: 'In production, FDEs monitor <strong>TTFT</strong> (Time to First Token), token cost per request, tool-call failure rates, and full trace spans using observability platforms like Roar AI.',
+                code: 'trace_id: tr_981a | TTFT: 340ms | tokens: 1,240 | status: 200 OK'
+              },
+              {
+                type: 'mcq',
+                title: 'Cost & Latency Optimization',
+                prompt: 'A customer’s agent costs $0.18 per run and takes 9 seconds. What’s the highest-leverage FDE fix?',
+                options: [
+                  'Route simple classification steps to a fast mini model and cache repeated system prompts',
+                  'Make the UI font smaller',
+                  'Ask the user to wait longer',
+                  'Remove all logging'
+                ],
+                answer: 0,
+                explain: 'Model routing + prompt caching + parallel tool calls slash both cost and latency.'
+              }
+            ]
+          },
+          {
+            id: 'l19',
+            title: 'Enterprise Integration',
+            xp: 100,
+            icon: 'shield-check',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Webhooks, Retries & Idempotency',
+                body: 'Enterprise customers have flaky networks and strict security. Use <strong>exponential backoff</strong> on 429/503 errors, verify webhook HMAC signatures, and use idempotency keys.',
+                code: 'retryDelay = baseDelay * (2 ** attempt) + jitter;'
+              },
+              {
+                type: 'mcq',
+                title: 'Why Idempotency Keys?',
+                prompt: 'If a network timeout causes a retry on a payment or ticket-creation API, what does an <code>Idempotency-Key</code> prevent?',
+                options: [
+                  'Slow CSS rendering',
+                  'Creating duplicate charges or duplicate records',
+                  'Syntax errors',
+                  'Dark mode flickering'
+                ],
+                answer: 1,
+                explain: 'Idempotency guarantees a retried request executes at most once!'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u6',
+        title: 'Unit 6: OpenAI $1M FDE Boss Gauntlet',
+        subtitle: 'PhD / Staff-level customer discovery, war-room debugging & architecture.',
+        color: 'duo-red',
+        stackKey: 'OpenAI Boss',
+        lessons: [
+          {
+            id: 'l20',
+            title: '48-Hour Prototype Discovery',
+            xp: 120,
+            icon: 'compass',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Think Like an OpenAI FDE',
+                body: 'A Forward Deployed Engineer sits directly with the customer, cuts through vague buzzwords ("we want AI!"), identifies the highest-ROI bottleneck, and ships a working end-to-end prototype in 48 hours.',
+                code: 'Discovery -> Scoped Metric -> Working Prototype -> Eval -> Scale'
+              },
+              {
+                type: 'mcq',
+                title: 'Customer Discovery Boss',
+                prompt: 'A logistics VP says: "Build us an autonomous AI brain for our whole company." What is your first FDE move?',
+                options: [
+                  'Spend 6 months training a custom model from scratch',
+                  'Shadow their workflow, pick 1 high-pain bottleneck (e.g., customs PDF extraction), define a success metric, and ship a 48h prototype',
+                  'Say it is impossible',
+                  'Send them a 90-page slide deck'
+                ],
+                answer: 1,
+                explain: 'Elite FDEs narrow ambiguity into a measurable, shippable wedge fast!'
+              }
+            ]
+          },
+          {
+            id: 'l21',
+            title: 'War-Room Production Incident',
+            xp: 130,
+            icon: 'flame',
+            steps: [
+              {
+                type: 'concept',
+                title: 'Calm Under SLA Fire',
+                body: 'At 2 AM, p99 latency spikes from 1.2s to 18s. An FDE isolates the layer: Is it the LLM provider, vector DB index, unindexed SQL query, or a retry storm?',
+                code: 'Span 1: Auth (12ms) | Span 2: VectorDB (17,400ms!) | Span 3: LLM (520ms)'
+              },
+              {
+                type: 'mcq',
+                title: 'Diagnose the Trace',
+                prompt: 'Looking at the trace above (Auth 12ms, VectorDB 17,400ms, LLM 520ms), what is your immediate action?',
+                options: [
+                  'Switch the LLM model',
+                  'Investigate the VectorDB query/index bottleneck and add caching or an HNSW index',
+                  'Rewrite the frontend in Rust',
+                  'Increase max_tokens'
+                ],
+                answer: 1,
+                explain: 'Traces don’t lie—96% of the latency is inside VectorDB!'
+              }
+            ]
+          },
+          {
+            id: 'l22',
+            title: 'Capstone: $1M OpenAI FDE',
+            xp: 200,
+            icon: 'crown',
+            steps: [
+              {
+                type: 'concept',
+                title: 'The Complete FDE Blueprint',
+                body: 'You now command the full stack: clean code, Git/Linear discipline, APIs, SQL, LLMs, Evals, RAG, MCP, telemetry, and customer-obsessed execution.',
+                code: 'status = "WORLD_CLASS_FDE";\nprint("Ready for OpenAI!");'
+              },
+              {
+                type: 'code',
+                title: 'Final Certification Commit',
+                prompt: 'Execute the final certification command to print <code>OpenAI FDE Ready!</code>',
+                starter: 'let badge = "OpenAI FDE Ready!";\nprint(badge);',
+                expectedOutput: 'OpenAI FDE Ready!',
+                hint: 'Run the code to claim your OpenAI FDE Capstone!'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const RANKS = [
+      { minXp: 0, title: 'Code Novice' },
+      { minXp: 150, title: 'Script Apprentice' },
+      { minXp: 350, title: 'Full-Stack Builder' },
+      { minXp: 650, title: 'AI Systems Engineer' },
+      { minXp: 1000, title: 'Forward Deployed Engineer' },
+      { minXp: 1500, title: 'OpenAI $1M FDE' }
+    ];
+
+    const BADGES = [
+      { id: 'b1', name: 'Hello World', desc: 'Complete your first lesson', icon: 'sparkles', check: s => s.completed.length >= 1 },
+      { id: 'b2', name: 'Zero to Logic', desc: 'Finish Unit 1 Foundations', icon: 'box', check: s => ['l1','l2','l3','l4'].every(id => s.completed.includes(id)) },
+      { id: 'b3', name: 'Combo King', desc: 'Hit a 5x answer combo', icon: 'flame', check: s => s.bestCombo >= 5 },
+      { id: 'b4', name: 'Git & API Pro', desc: 'Complete Unit 3 Full-Stack', icon: 'git-merge', check: s => ['l9','l10','l11','l12'].every(id => s.completed.includes(id)) },
+      { id: 'b5', name: 'MCP Architect', desc: 'Master MCP & Telemetry', icon: 'plug', check: s => s.completed.includes('l17') && s.completed.includes('l18') },
+      { id: 'b6', name: 'OpenAI $1M FDE', desc: 'Beat the Capstone Boss', icon: 'crown', check: s => s.completed.includes('l22') }
+    ];
+
+    const STORAGE_PREFIX = 'fde_quest_user_v1_';
+    const CURRENT_USER_KEY = 'fde_quest_current_email_v1';
+
+    let state = {
+      email: '',
+      name: 'Coder',
+      xp: 0,
+      streak: 1,
+      hearts: 5,
+      bestCombo: 0,
+      completed: [],
+      dailyLessons: 0,
+      dailyXp: 0,
+      dailyReviews: 0
+    };
+
+    let activeTab = 'learn';
+    let currentSession = null;
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
+    function saveState() {
+      if (!state.email) return;
+      safeSetStorage(STORAGE_PREFIX + state.email.toLowerCase(), JSON.stringify(state));
+    }
+
+    function loadUser(email, nameIfNew = '') {
+      const cleanEmail = email.trim().toLowerCase();
+      const raw = safeGetStorage(STORAGE_PREFIX + cleanEmail);
+      if (raw) {
+        try {
+          state = { ...state, ...JSON.parse(raw) };
+        } catch {}
+      } else {
+        state = {
+          email: cleanEmail,
+          name: nameIfNew.trim() || cleanEmail.split('@')[0],
+          xp: 0,
+          streak: 1,
+          hearts: 5,
+          bestCombo: 0,
+          completed: [],
+          dailyLessons: 0,
+          dailyXp: 0,
+          dailyReviews: 0
+        };
+      }
+      safeSetStorage(CURRENT_USER_KEY, cleanEmail);
+      saveState();
+      renderAll();
+    }
+
+    function getRank(xp) {
+      let current = RANKS[0];
+      for (const r of RANKS) {
+        if (xp >= r.minXp) current = r;
+      }
+      return current.title;
+    }
+
+    function getLevelInfo(xp) {
+      const level = Math.floor(xp / 120) + 1;
+      const inLevel = xp % 120;
+      return { level, inLevel, needed: 120 };
+    }
+
+    function runMiniCode(code) {
+      const logs = [];
+      const print = (...args) => {
+        logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '));
+      };
+      try {
+        const fn = new Function('print', `"use strict";\n${code}`);
+        fn(print);
+        return { ok: true, output: logs.join('\n') };
+      } catch (err) {
+        return { ok: false, output: `Error: ${err.message}` };
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function spawnFloatingXP(amount) {
+      const el = document.createElement('div');
+      el.className = 'xp-float text-2xl';
+      el.textContent = `+${amount} XP`;
+      el.style.left = (window.innerWidth / 2 - 40) + 'px';
+      el.style.top = (window.innerHeight / 2 - 40) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function renderAll() {
+      const rank = getRank(state.xp);
+      const lvl = getLevelInfo(state.xp);
+      const totalLessons = UNITS.reduce((sum, u) => sum + u.lessons.length, 0);
+      const pct = Math.round((state.completed.length / totalLessons) * 100);
+
+      document.getElementById('header-rank').textContent = rank;
+      document.getElementById('stat-streak').textContent = state.streak;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-hearts').textContent = state.hearts;
+      document.getElementById('sidebar-hearts').textContent = state.hearts;
+
+      document.getElementById('banner-level').textContent = lvl.level;
+      document.getElementById('banner-title').textContent = rank;
+      document.getElementById('xp-progress-label').textContent = `${lvl.inLevel} / ${lvl.needed} XP to Level ${lvl.level + 1}`;
+      document.getElementById('overall-pct').textContent = `${pct}% Mastery`;
+      document.getElementById('xp-progress-bar').style.width = `${Math.round((lvl.inLevel / lvl.needed) * 100)}%`;
+
+      document.getElementById('profile-name').textContent = state.name;
+      document.getElementById('profile-email').textContent = state.email;
+      document.getElementById('profile-avatar').textContent = (state.name || 'C')[0].toUpperCase();
+      document.getElementById('profile-rank-badge').textContent = rank;
+      document.getElementById('prof-xp').textContent = state.xp;
+      document.getElementById('prof-lessons').textContent = `${state.completed.length} / ${totalLessons}`;
+      document.getElementById('prof-combo').textContent = `${state.bestCombo}x`;
+      document.getElementById('prof-readiness').textContent = `${pct}%`;
+
+      renderSkillTree();
+      renderQuests();
+      renderStackMastery();
+      renderLeaderboard();
+      renderBadges();
+      renderTabs();
+      lucide.createIcons();
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === activeTab;
+        btn.className = isCurrent
+          ? 'tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition bg-duo-blue text-slate-950 shadow'
+          : 'tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition text-slate-300 hover:text-white hover:bg-slate-700/60';
+      });
+      ['learn', 'practice', 'league', 'profile'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== activeTab);
+      });
+    }
+
+    function getNextLessonId() {
+      for (const u of UNITS) {
+        for (const l of u.lessons) {
+          if (!state.completed.includes(l.id)) return l.id;
+        }
+      }
+      return UNITS[0].lessons[0].id;
+    }
+
+    function renderSkillTree() {
+      const container = document.getElementById('skill-tree-container');
+      const nextId = getNextLessonId();
+      const colorMap = {
+        'duo-green': { bg: 'bg-duo-green', border: 'border-duo-greenDark', text: 'text-duo-green', pill: 'bg-duo-green/15 border-duo-green/40' },
+        'duo-blue': { bg: 'bg-duo-blue', border: 'border-duo-blueDark', text: 'text-duo-blue', pill: 'bg-duo-blue/15 border-duo-blue/40' },
+        'duo-purple': { bg: 'bg-duo-purple', border: 'border-duo-purpleDark', text: 'text-duo-purple', pill: 'bg-duo-purple/15 border-duo-purple/40' },
+        'duo-gold': { bg: 'bg-duo-gold', border: 'border-duo-goldDark', text: 'text-duo-gold', pill: 'bg-duo-gold/15 border-duo-gold/40' },
+        'duo-orange': { bg: 'bg-duo-orange', border: 'border-duo-orangeDark', text: 'text-duo-orange', pill: 'bg-duo-orange/15 border-duo-orange/40' },
+        'duo-red': { bg: 'bg-duo-red', border: 'border-duo-redDark', text: 'text-duo-red', pill: 'bg-duo-red/15 border-duo-red/40' }
+      };
+
+      container.innerHTML = UNITS.map((unit) => {
+        const c = colorMap[unit.color];
+        const doneCount = unit.lessons.filter(l => state.completed.includes(l.id)).length;
+        const nodesHtml = unit.lessons.map((lesson, idx) => {
+          const isDone = state.completed.includes(lesson.id);
+          const isNext = lesson.id === nextId;
+          const offsets = ['translate-x-0', 'sm:translate-x-8', 'translate-x-0', 'sm:-translate-x-8'];
+          const offsetClass = offsets[idx % offsets.length];
+
+          return `
+            <div class="flex flex-col items-center ${offsetClass}">
+              <button data-lesson-id="${lesson.id}"
+                class="lesson-node btn-3d relative w-20 h-20 rounded-full flex items-center justify-center border-b-[6px] ${
+                  isDone
+                    ? 'bg-duo-gold border-duo-goldDark text-slate-950'
+                    : isNext
+                      ? `${c.bg} ${c.border} text-slate-950 animate-pulse-glow`
+                      : 'bg-slate-800 border-slate-950 text-slate-300 hover:bg-slate-700'
+                }">
+                <i data-lucide="${isDone ? 'check' : lesson.icon}" class="w-8 h-8 stroke-[2.5]"></i>
+                ${isNext ? `<span class="absolute -top-3 px-2 py-0.5 rounded-full bg-white text-slate-950 text-[10px] font-extrabold uppercase tracking-wider shadow">START</span>` : ''}
+              </button>
+              <div class="mt-2 text-center">
+                <div class="text-sm font-bold text-white">${lesson.title}</div>
+                <div class="text-[11px] font-semibold ${isDone ? 'text-duo-gold' : 'text-slate-400'}">${isDone ? 'Completed' : `+${lesson.xp} XP`}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-3xl bg-slate-900/90 border-2 border-slate-800 overflow-hidden shadow-lg">
+            <div class="px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-900">
+              <div>
+                <h3 class="font-display text-lg font-bold ${c.text}">${unit.title}</h3>
+                <p class="text-xs text-slate-400">${unit.subtitle}</p>
+              </div>
+              <span class="self-start sm:self-center px-3 py-1 rounded-full border text-xs font-bold ${c.pill} ${c.text}">
+                ${doneCount} / ${unit.lessons.length} Done
+              </span>
+            </div>
+            <div class="p-6 sm:p-8 flex flex-col items-center gap-7 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px]">
+              ${nodesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.lesson-node').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.playClick();
+          startLesson(btn.dataset.lessonId);
+        });
+      });
+    }
+
+    function renderQuests() {
+      const quests = [
+        { label: 'Complete 2 Lessons Today', val: state.dailyLessons, max: 2, color: 'bg-duo-green' },
+        { label: 'Earn 150 XP', val: state.dailyXp, max: 150, color: 'bg-duo-gold' },
+        { label: 'Finish 1 Blitz Review', val: state.dailyReviews, max: 1, color: 'bg-duo-blue' }
+      ];
+      document.getElementById('quests-list').innerHTML = quests.map(q => {
+        const pct = Math.min(100, Math.round((q.val / q.max) * 100));
+        return `
+          <div class="p-3 rounded-2xl bg-slate-800/60 border border-slate-700/70 space-y-2">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-slate-200">${q.label}</span>
+              <span class="text-slate-400">${Math.min(q.val, q.max)} / ${q.max}</span>
+            </div>
+            <div class="h-2.5 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full ${q.color} rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStackMastery() {
+      const groups = {};
+      UNITS.forEach(u => {
+        if (!groups[u.stackKey]) groups[u.stackKey] = { done: 0, total: 0 };
+        groups[u.stackKey].total += u.lessons.length;
+        groups[u.stackKey].done += u.lessons.filter(l => state.completed.includes(l.id)).length;
+      });
+      document.getElementById('stack-mastery-list').innerHTML = Object.entries(groups).map(([k, v]) => {
+        const pct = Math.round((v.done / v.total) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between font-semibold">
+              <span class="text-slate-300">${k}</span>
+              <span class="text-duo-blue">${pct}%</span>
+            </div>
+            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-duo-purple rounded-full transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLeaderboard() {
+      const peers = [
+        { name: 'Mira Chen (ex-Stripe)', xp: 1480, rank: 'Forward Deployed Engineer' },
+        { name: 'Devon Park', xp: 940, rank: 'AI Systems Engineer' },
+        { name: 'Elena Rostova', xp: 520, rank: 'Full-Stack Builder' },
+        { name: 'Marcus Vance', xp: 210, rank: 'Script Apprentice' },
+        { name: `${state.name} (You)`, xp: state.xp, rank: getRank(state.xp), isMe: true }
+      ].sort((a, b) => b.xp - a.xp);
+
+      document.getElementById('leaderboard-list').innerHTML = peers.map((p, i) => `
+        <div class="flex items-center justify-between p-3.5 rounded-2xl border ${
+          p.isMe ? 'bg-duo-blue/15 border-duo-blue' : 'bg-slate-800/60 border-slate-700/70'
+        }">
+          <div class="flex items-center gap-3">
+            <span class="w-7 text-center font-display font-bold text-lg ${i === 0 ? 'text-duo-gold' : 'text-slate-400'}">#${i + 1}</span>
+            <div>
+              <div class="font-bold text-sm text-white">${p.name}</div>
+              <div class="text-[11px] text-slate-400">${p.rank}</div>
+            </div>
+          </div>
+          <div class="font-display font-bold text-duo-gold text-sm">${p.xp} XP</div>
+        </div>
+      `).join('');
+    }
+
+    function renderBadges() {
+      document.getElementById('badges-grid').innerHTML = BADGES.map(b => {
+        const unlocked = b.check(state);
+        return `
+          <div class="p-4 rounded-2xl border text-center space-y-2 ${
+            unlocked ? 'bg-duo-gold/10 border-duo-gold/50' : 'bg-slate-800/40 border-slate-800 opacity-50'
+          }">
+            <div class="w-10 h-10 mx-auto rounded-xl flex items-center justify-center ${unlocked ? 'bg-duo-gold text-slate-950' : 'bg-slate-800 text-slate-500'}">
+              <i data-lucide="${b.icon}" class="w-5 h-5"></i>
+            </div>
+            <div class="font-bold text-xs text-white">${b.name}</div>
+            <div class="text-[10px] text-slate-400">${b.desc}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function findLessonById(id) {
+      for (const u of UNITS) {
+        const found = u.lessons.find(l => l.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function startLesson(lessonId) {
+      if (state.hearts <= 0) {
+        showToast('Out of hearts! Click Free Refill or run a Blitz Review.');
+        return;
+      }
+      const lesson = findLessonById(lessonId);
+      if (!lesson) return;
+      currentSession = {
+        lesson,
+        stepIdx: 0,
+        combo: 0,
+        maxCombo: 0,
+        mistakes: 0,
+        selectedOption: null,
+        selectedTiles: [],
+        checked: false,
+        isBlitz: false
+      };
+      document.getElementById('lesson-modal').classList.remove('hidden');
+      renderLessonStep();
+    }
+
+    function startBlitzReview() {
+      const pool = [];
+      UNITS.forEach(u => u.lessons.forEach(l => l.steps.forEach(s => {
+        if (s.type === 'mcq' || s.type === 'blocks') pool.push(s);
+      })));
+      const shuffled = pool.sort(() => Math.random() - 0.5).slice(0, 5);
+      currentSession = {
+        lesson: { id: 'blitz', title: 'Dopamine Blitz Review', xp: 30, steps: shuffled },
+        stepIdx: 0,
+        combo: 0,
+        maxCombo: 0,
+        mistakes: 0,
+        selectedOption: null,
+        selectedTiles: [],
+        checked: false,
+        isBlitz: true
+      };
+      document.getElementById('lesson-modal').classList.remove('hidden');
+      renderLessonStep();
+    }
+
+    function renderLessonStep() {
+      const s = currentSession;
+      const step = s.lesson.steps[s.stepIdx];
+      const pct = Math.max(8, Math.round((s.stepIdx / s.lesson.steps.length) * 100));
+
+      document.getElementById('lesson-progress-bar').style.width = `${pct}%`;
+      document.getElementById('lesson-hearts').textContent = state.hearts;
+
+      const comboBadge = document.getElementById('lesson-combo-badge');
+      if (s.combo >= 2) {
+        comboBadge.textContent = `🔥 ${s.combo}x COMBO`;
+        comboBadge.classList.remove('hidden');
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      const stage = document.getElementById('lesson-stage');
+      const feedback = document.getElementById('lesson-feedback-msg');
+      const actionBtn = document.getElementById('btn-lesson-action');
+      feedback.innerHTML = '';
+      s.checked = false;
+
+      if (step.type === 'concept') {
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <span class="px-3 py-1 rounded-full bg-duo-blue/15 text-duo-blue text-xs font-bold uppercase tracking-wider">Concept Bite</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">${step.title}</h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">${step.body}</p>
+            <pre class="p-5 rounded-2xl bg-slate-950 border-2 border-slate-800 font-mono text-sm text-emerald-300 overflow-x-auto">${step.code}</pre>
+          </div>
+        `;
+        actionBtn.textContent = 'GOT IT! CONTINUE';
+        actionBtn.className = 'btn-3d w-full sm:w-auto min-w-[200px] px-8 py-3.5 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-base';
+      } else if (step.type === 'mcq') {
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <span class="px-3 py-1 rounded-full bg-duo-purple/15 text-duo-purple text-xs font-bold uppercase tracking-wider">FDE Decision</span>
+            <h2 class="font-display text-2xl font-bold text-white">${step.title}</h2>
+            <p class="text-slate-300 text-base">${step.prompt}</p>
+            <div class="space-y-3" id="mcq-options">
+              ${step.options.map((opt, idx) => `
+                <button data-idx="${idx}"
+                  class="mcq-opt w-full text-left p-4 rounded-2xl bg-slate-900 border-2 border-slate-700 hover:border-duo-blue transition font-medium text-sm sm:text-base flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-mono text-xs font-bold text-slate-400">${idx + 1}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        stage.querySelectorAll('.mcq-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (s.checked) return;
+            AudioEngine.playClick();
+            s.selectedOption = Number(btn.dataset.idx);
+            stage.querySelectorAll('.mcq-opt').forEach(b => {
+              const active = Number(b.dataset.idx) === s.selectedOption;
+              b.className = active
+                ? 'mcq-opt w-full text-left p-4 rounded-2xl bg-duo-blue/15 border-2 border-duo-blue transition font-medium text-sm sm:text-base flex items-center gap-3 text-white'
+                : 'mcq-opt w-full text-left p-4 rounded-2xl bg-slate-900 border-2 border-slate-700 hover:border-duo-blue transition font-medium text-sm sm:text-base flex items-center gap-3';
+            });
+          });
+        });
+        actionBtn.textContent = 'CHECK ANSWER';
+        actionBtn.className = 'btn-3d w-full sm:w-auto min-w-[200px] px-8 py-3.5 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-base';
+      } else if (step.type === 'blocks') {
+        s.selectedTiles = [];
+        const shuffledTiles = [...step.tiles].sort(() => Math.random() - 0.5);
+        stage.innerHTML = `
+          <div class="space-y-5">
+            <span class="px-3 py-1 rounded-full bg-duo-gold/15 text-duo-gold text-xs font-bold uppercase tracking-wider">Code Assembly</span>
+            <h2 class="font-display text-2xl font-bold text-white">${step.title}</h2>
+            <p class="text-slate-300 text-base">${step.prompt}</p>
+            <div id="tile-answer-zone" class="min-h-[68px] p-4 rounded-2xl bg-slate-950 border-2 border-dashed border-slate-700 flex flex-wrap gap-2 items-center">
+              <span class="text-xs text-slate-500">Tap code blocks below to assemble...</span>
+            </div>
+            <div id="tile-bank" class="flex flex-wrap gap-2.5 pt-2">
+              ${shuffledTiles.map((t, i) => `
+                <button data-tile="${encodeURIComponent(t)}" data-tid="${i}"
+                  class="tile-btn btn-3d px-4 py-2.5 rounded-xl bg-slate-800 border-2 border-slate-700 border-b-4 font-mono text-sm font-bold text-white hover:bg-slate-700">
+                  ${t}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        const renderTiles = () => {
+          const zone = document.getElementById('tile-answer-zone');
+          if (s.selectedTiles.length === 0) {
+            zone.innerHTML = '<span class="text-xs text-slate-500">Tap code blocks below to assemble...</span>';
+          } else {
+            zone.innerHTML = s.selectedTiles.map((item, idx) => `
+              <button data-remove-idx="${idx}" class="px-3.5 py-2 rounded-xl bg-duo-blue text-slate-950 font-mono text-sm font-bold">
+                ${item.text}
+              </button>
+            `).join('');
+            zone.querySelectorAll('button').forEach(rm => {
+              rm.addEventListener('click', () => {
+                if (s.checked) return;
+                AudioEngine.playClick();
+                const removed = s.selectedTiles.splice(Number(rm.dataset.removeIdx), 1)[0];
+                const bankBtn = stage.querySelector(`[data-tid="${removed.tid}"]`);
+                if (bankBtn) bankBtn.classList.remove('opacity-25', 'pointer-events-none');
+                renderTiles();
+              });
+            });
+          }
+        };
+        stage.querySelectorAll('.tile-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (s.checked) return;
+            AudioEngine.playClick();
+            const text = decodeURIComponent(btn.dataset.tile);
+            s.selectedTiles.push({ text, tid: btn.dataset.tid });
+            btn.classList.add('opacity-25', 'pointer-events-none');
+            renderTiles();
+          });
+        });
+        actionBtn.textContent = 'CHECK CODE';
+        actionBtn.className = 'btn-3d w-full sm:w-auto min-w-[200px] px-8 py-3.5 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-base';
+      } else if (step.type === 'code') {
+        stage.innerHTML = `
+          <div class="space-y-4">
+            <span class="px-3 py-1 rounded-full bg-duo-green/15 text-duo-green text-xs font-bold uppercase tracking-wider">Interactive Code Lab</span>
+            <h2 class="font-display text-2xl font-bold text-white">${step.title}</h2>
+            <p class="text-slate-300 text-base">${step.prompt}</p>
+            <textarea id="lesson-code-input" rows="5" spellcheck="false"
+              class="w-full p-4 rounded-2xl bg-slate-950 border-2 border-slate-700 focus:border-duo-blue focus:outline-none font-mono text-sm text-emerald-300 leading-relaxed">${step.starter}</textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">Expected Output: <code class="text-duo-gold font-mono">${step.expectedOutput.replace(/\n/g, ' ↵ ')}</code></span>
+              <button id="btn-test-code" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-duo-blue">
+                Test Run
+              </button>
+            </div>
+            <div class="rounded-2xl bg-black/80 border border-slate-800 p-3.5 font-mono text-xs min-h-[54px]">
+              <div class="text-slate-500 text-[10px] uppercase mb-1">Terminal</div>
+              <pre id="lesson-code-out" class="text-slate-300 whitespace-pre-wrap">Ready...</pre>
+            </div>
+          </div>
+        `;
+        document.getElementById('btn-test-code').addEventListener('click', () => {
+          AudioEngine.playRunCode();
+          const res = runMiniCode(document.getElementById('lesson-code-input').value);
+          const outEl = document.getElementById('lesson-code-out');
+          outEl.textContent = res.output || '(no output)';
+          outEl.className = res.ok ? 'text-duo-green whitespace-pre-wrap' : 'text-duo-red whitespace-pre-wrap';
+        });
+        actionBtn.textContent = 'RUN & SUBMIT';
+        actionBtn.className = 'btn-3d w-full sm:w-auto min-w-[200px] px-8 py-3.5 rounded-2xl bg-duo-green border-b-4 border-duo-greenDark text-slate-950 font-display font-bold text-base';
+      }
+      lucide.createIcons();
+    }
+
+    function handleLessonAction() {
+      const s = currentSession;
+      if (!s) return;
+      const step = s.lesson.steps[s.stepIdx];
+      const feedback = document.getElementById('lesson-feedback-msg');
+      const actionBtn = document.getElementById('btn-lesson-action');
+
+      if (s.checked || step.type === 'concept') {
+        if (step.type === 'concept') {
+          AudioEngine.playCorrect(1);
+          spawnFloatingXP(10);
+          state.xp += 10;
+          state.dailyXp += 10;
+          saveState();
+        }
+        s.stepIdx++;
+        s.selectedOption = null;
+        if (s.stepIdx >= s.lesson.steps.length) {
+          finishLesson();
+        } else {
+          renderLessonStep();
+        }
+        return;
+      }
+
+      let isCorrect = false;
+      let feedbackText = '';
+
+      if (step.type === 'mcq') {
+        if (s.selectedOption === null) {
+          showToast('Pick an option first!');
+          return;
+        }
+        isCorrect = s.selectedOption === step.answer;
+        feedbackText = step.explain;
+      } else if (step.type === 'blocks') {
+        if (s.selectedTiles.length === 0) {
+          showToast('Tap code blocks to build your answer!');
+          return;
+        }
+        const userArr = s.selectedTiles.map(t => t.text);
+        isCorrect = JSON.stringify(userArr) === JSON.stringify(step.answer);
+        feedbackText = isCorrect ? step.explain : `Expected: ${step.answer.join(' ')}`;
+      } else if (step.type === 'code') {
+        AudioEngine.playRunCode();
+        const code = document.getElementById('lesson-code-input').value;
+        const res = runMiniCode(code);
+        const outEl = document.getElementById('lesson-code-out');
+        outEl.textContent = res.output || '(no output)';
+        outEl.className = res.ok ? 'text-duo-green whitespace-pre-wrap' : 'text-duo-red whitespace-pre-wrap';
+        isCorrect = res.ok && res.output.trim() === step.expectedOutput.trim();
+        feedbackText = isCorrect ? 'Tests passed! Clean execution.' : step.hint;
+      }
+
+      s.checked = true;
+      if (isCorrect) {
+        s.combo++;
+        if (s.combo > s.maxCombo) s.maxCombo = s.combo;
+        if (s.combo > state.bestCombo) state.bestCombo = s.combo;
+        AudioEngine.playCorrect(s.combo);
+        spawnFloatingXP(15 + s.combo * 5);
+        feedback.innerHTML = `<span class="text-duo-green font-bold">✓ Awesome!</span> <span class="text-slate-300">${feedbackText}</span>`;
+        actionBtn.textContent = 'CONTINUE';
+      } else {
+        s.combo = 0;
+        s.mistakes++;
+        state.hearts = Math.max(0, state.hearts - 1);
+        document.getElementById('lesson-hearts').textContent = state.hearts;
+        AudioEngine.playWrong();
+        document.getElementById('lesson-stage').classList.add('animate-shake');
+        setTimeout(() => document.getElementById('lesson-stage').classList.remove('animate-shake'), 400);
+        feedback.innerHTML = `<span class="text-duo-red font-bold">✕ Not quite:</span> <span class="text-slate-300">${feedbackText}</span>`;
+        actionBtn.textContent = 'GOT IT';
+        actionBtn.className = 'btn-3d w-full sm:w-auto min-w-[200px] px-8 py-3.5 rounded-2xl bg-duo-red border-b-4 border-duo-redDark text-white font-display font-bold text-base';
+      }
+      saveState();
+      renderAll();
+    }
+
+    function finishLesson() {
+      const s = currentSession;
+      document.getElementById('lesson-modal').classList.add('hidden');
+      AudioEngine.playComplete();
+
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+      }
+
+      const earned = s.lesson.xp + s.maxCombo * 5;
+      state.xp += earned;
+      state.dailyXp += earned;
+      if (s.isBlitz) {
+        state.dailyReviews++;
+        state.hearts = 5;
+      } else {
+        if (!state.completed.includes(s.lesson.id)) {
+          state.completed.push(s.lesson.id);
+        }
+        state.dailyLessons++;
+      }
+      saveState();
+      renderAll();
+
+      const totalSteps = Math.max(1, s.lesson.steps.length);
+      const acc = Math.max(0, Math.round(((totalSteps - s.mistakes) / totalSteps) * 100));
+      document.getElementById('complete-title').textContent = s.lesson.title;
+      document.getElementById('complete-xp').textContent = `+${earned}`;
+      document.getElementById('complete-acc').textContent = `${acc}%`;
+      document.getElementById('complete-combo').textContent = `${s.maxCombo}x`;
+      document.getElementById('complete-modal').classList.remove('hidden');
+      currentSession = null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedEmail = safeGetStorage(CURRENT_USER_KEY);
+      if (savedEmail) {
+        loadUser(savedEmail);
+      } else {
+        document.getElementById('auth-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('auth-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        AudioEngine.playComplete();
+        const email = document.getElementById('auth-email').value;
+        const name = document.getElementById('auth-name').value;
+        document.getElementById('auth-modal').classList.add('hidden');
+        loadUser(email, name);
+        showToast(`Welcome, ${state.name}! Progress synced to ${state.email}`);
+      });
+
+      document.getElementById('btn-switch-account').addEventListener('click', () => {
+        AudioEngine.playClick();
+        document.getElementById('auth-email').value = '';
+        document.getElementById('auth-name').value = '';
+        document.getElementById('auth-modal').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.playClick();
+          activeTab = btn.dataset.tab;
+          renderTabs();
+        });
+      });
+
+      document.getElementById('btn-continue-next').addEventListener('click', () => {
+        AudioEngine.playClick();
+        startLesson(getNextLessonId());
+      });
+
+      document.getElementById('btn-start-blitz').addEventListener('click', () => {
+        AudioEngine.playClick();
+        startBlitzReview();
+      });
+
+      document.getElementById('btn-run-sandbox').addEventListener('click', () => {
+        AudioEngine.playRunCode();
+        const res = runMiniCode(document.getElementById('sandbox-editor').value);
+        const out = document.getElementById('sandbox-output');
+        out.textContent = res.output || '(no output)';
+        out.className = res.ok ? 'whitespace-pre-wrap text-duo-green' : 'whitespace-pre-wrap text-duo-red';
+      });
+
+      document.getElementById('btn-refill-hearts').addEventListener('click', () => {
+        AudioEngine.playCorrect(2);
+        state.hearts = 5;
+        saveState();
+        renderAll();
+        showToast('Hearts refilled to 5/5! Keep grinding!');
+      });
+
+      document.getElementById('toggle-sfx').addEventListener('click', (e) => {
+        AudioEngine.sfxEnabled = !AudioEngine.sfxEnabled;
+        const btn = e.currentTarget;
+        btn.classList.toggle('text-duo-green', AudioEngine.sfxEnabled);
+        btn.classList.toggle('text-slate-500', !AudioEngine.sfxEnabled);
+        if (AudioEngine.sfxEnabled) AudioEngine.playClick();
+        showToast(AudioEngine.sfxEnabled ? 'Sound Effects: ON' : 'Sound Effects: OFF');
+      });
+
+      document.getElementById('toggle-music').addEventListener('click', (e) => {
+        AudioEngine.musicEnabled = !AudioEngine.musicEnabled;
+        const btn = e.currentTarget;
+        btn.classList.toggle('text-duo-purple', AudioEngine.musicEnabled);
+        btn.classList.toggle('text-slate-400', !AudioEngine.musicEnabled);
+        if (AudioEngine.musicEnabled) {
+          AudioEngine.startMusic();
+          showToast('Focus Synth Music: ON');
+        } else {
+          AudioEngine.stopMusic();
+          showToast('Focus Synth Music: OFF');
+        }
+      });
+
+      document.getElementById('btn-lesson-action').addEventListener('click', handleLessonAction);
+      document.getElementById('btn-exit-lesson').addEventListener('click', () => {
+        AudioEngine.playClick();
+        document.getElementById('lesson-modal').classList.add('hidden');
+        currentSession = null;
+      });
+      document.getElementById('btn-complete-continue').addEventListener('click', () => {
+        AudioEngine.playClick();
+        document.getElementById('complete-modal').classList.add('hidden');
+      });
+
+      renderAll();
+    });
+  </script>
+<script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }</script>
+</body>
+</html>
